@@ -15,7 +15,7 @@ const config = {
   // on the brand.
   title: 'History Stages Wiki',
   tagline: 'Documentation for the History Stages modpack framework',
-  favicon: 'img/icon.png',
+  favicon: 'img/icon-christmas.png',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -296,7 +296,7 @@ const config = {
         title: 'History Stages',
         logo: {
           alt: 'History Stages Logo',
-          src: 'img/icon.png',
+          src: 'img/icon-christmas.png',
         },
         items: [
           {
