@@ -29,6 +29,8 @@ Eine Zone ist ein Bereich, den der Modpack-Autor selbst zeichnet, etwa ein Krate
         },
         "block_right_click": true,
         "block_left_click": true,
+        "block_place": false,
+        "block_interact": false,
         "block_projectiles": true,
         "block_explosions": true,
         "barrier": false,
@@ -74,6 +76,8 @@ Eine Zone ganz ohne Formen ist erlaubt. Sie wird als unvollständig angezeigt un
 | `effects.enabled` / `.clear_on_leave` / `.list` | aus / aus / leer | Trank-Effekte, als `{ "id", "seconds", "amplifier" }`. `clear_on_leave` entfernt sie sofort, statt sie auslaufen zu lassen. |
 | `block_right_click` | `true` | Blöcke, Items und Kreaturen, auch das Platzieren gegen die Grenze von außen. |
 | `block_left_click` | `true` | Angreifen und Abbauen, auch durch die Wand von außen hindurch. |
+| `block_place` | `false` | Nur das Platzieren: Blöcke, Eimer, Boote, Rüstungsständer und alles andere, was ein Item in die Welt setzt. Truhen, Türen und Hebel bleiben benutzbar. Bringt nichts, solange `block_right_click` an ist. <Since v="6.3.0" /> |
+| `block_interact` | `false` | Nur das Benutzen von Blöcken: Truhen, Türen, Hebel und Ähnliches reagieren nicht mehr. Items benutzen und Platzieren bleiben erlaubt. Bringt nichts, solange `block_right_click` an ist. <Since v="6.3.0" /> |
 | `block_projectiles` | `true` | Pfeile, Schneebälle und Ähnliches verschwinden, wenn sie drinnen landen würden. |
 | `block_explosions` | `true` | Blöcke in der Zone werden von Explosionen nicht zerstört. |
 | `barrier` | `false` | Der Spieler kommt körperlich nicht hinein, weder mit Elytren noch mit Enderperle noch mit Pferd. Der Kreativmodus ist ausgenommen. |

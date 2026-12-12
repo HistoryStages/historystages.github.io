@@ -122,7 +122,7 @@ The section and the keys are named after JEI, but they drive EMI too.
 | Setting | Default | Description |
 | :--- | :--- | :--- |
 | `hideLockedItemsInJei` | `false` | Remove locked items from the JEI and EMI ingredient panels entirely instead of marking them with a lock overlay. |
-| `hideLockedRecipesInJei` | `false` | Hide locked recipes. JEI only catches vanilla recipe types by their output; EMI hides every recipe the lock overlay would mark. |
+| `hideLockedRecipesInJei` | `false` | Hide locked recipes. JEI only catches vanilla recipe types by their output, brewing included since 6.3.0; EMI hides every recipe the lock overlay would mark. |
 | `lockedItemMultiStagePolicy` | `STRICT` | How items assigned to several stages behave. `STRICT` = locked while any assigned stage is still locked. `LENIENT` = unlocked as soon as any assigned stage is. |
 | `showLockOverlay` | `true` | Darken locked recipes in JEI and EMI and block hovering their slots. Off, a locked recipe looks like any other; hiding it is still `hideLockedRecipesInJei`. <Since v="6.2.0" /> |
 | `lockOverlayExemptions` | none | JEI and EMI categories the recipe lock leaves alone entirely: no overlay, hover works, nothing hidden. `create:mixing` names one category, `create` every category of that mod. For pages that only show where things come from. Just Enough Resources is always left alone. <Since v="6.2.0" /> |
@@ -183,6 +183,7 @@ Overrides for the actionbar/chat messages shown when a player interacts with loc
 | `fluidLocked` | `message.historystages.fluid_locked` | Taking a locked fluid out of the world. Takes `{fluid}`, `{stage}`. |
 | `tradeLocked` | `message.historystages.trade_locked` | A merchant has nothing left once the trade locks have been applied. |
 | `blockLocked` | `message.historystages.block_locked` | Interacting with a locked block. Takes `{block}`, `{stage}`. |
+| `cropLocked` | `message.historystages.crop_locked` | Bonemeal is refused on a [locked plant](/wiki/locking/world/plants). Takes `{block}` (the plant), `{stage}`. <Since v="6.3.0" /> |
 | `entityItemLocked` | `message.historystages.entity_item_locked` | Interacting with armor stands or item frames holding locked items. Takes `{item}` (the displayed item), `{stage}`. |
 | `enchantmentLocked` | `message.historystages.enchantment_locked` | Applying a locked enchantment via an anvil or enchanting table. Takes `{enchantment}`, `{item}`, `{stage}`. |
 | `recipeLocked` | `message.historystages.recipe_locked` | Clicking a locked recipe in the recipe book. Takes `{item}` (what the recipe makes), `{stage}`. |

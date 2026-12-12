@@ -86,6 +86,23 @@ Reiter **Gewählt** für viele auf einmal.
 Weil sie die echte Registry lesen, kann eine Auswahl keine ID erzeugen, die es nicht gibt. Das ist der
 Hauptgrund, den Editor für alles zu nehmen, was über eine Handvoll Einträge hinausgeht.
 
+**Liste einfügen.** Der Knopf **⋮** neben **+ Hinzufügen** enthält **Liste einfügen**.<Since v="6.3.0" />
+Dort hinein kommen Item-IDs, Tags (`#`), Mods (`@`) oder ein ganzes Skript, und der Dialog sortiert,
+was er findet, in Items, Tags und Mods. Einträge, die die Stage schon hat, werden übersprungen. IDs,
+die das Spiel nicht kennt, bleiben ebenfalls draußen, außer du hakst sie absichtlich an, für eine Mod,
+die noch nicht installiert ist; sie sperren dann nichts, bis sie es ist. Gespeichert wird erst, wenn du
+speicherst. **Stage aus Liste**, hinter demselben Knopf neben **Neue Stage** in der Übersicht, legt eine
+neue Stage an und öffnet sie mit dem Einfüge-Dialog.
+
+**Mehrere Zeilen auf einmal.** Strg-Klick oder Umschalt-Klick wählt Zeilen aus, Strg+A wählt alle,
+Entf entfernt sie und Esc hebt die Auswahl auf. Eine Leiste unten in der Liste und das Rechtsklick-Menü
+auf einer gewählten Zeile bieten **Verschieben nach**, **Kopieren nach**, **IDs kopieren** und
+**Entfernen**. Verschobene und kopierte Zeilen behalten ihre Sperr-Aktionen, NBT und Texte. Die
+Ziel-Stage wird sofort gespeichert, beim Verschieben auch die aktuelle. Einträge, die das Ziel schon
+hat, werden übersprungen, und als Ziel stehen nur Stages derselben Art zur Wahl, global oder
+individuell. **IDs kopieren** schreibt Tags mit `#` und Mods mit `@`, damit die Liste über
+**Liste einfügen** direkt wieder hineinpasst.
+
 **Rechtsklick ist der Weg, einen Eintrag zu bearbeiten, der schon in einer Liste steht.** Die Auswahl
 fügt nur hinzu; alles danach, also NBT-Kriterien, Sperr-Aktionen, eine Spawn-Regel, eine
 Generierungs-Grenze, ID kopieren und wieder entfernen, steht im Kontextmenü, das sich per Rechtsklick
@@ -160,7 +177,19 @@ Der Editor markiert Überschneidungen zwischen globalen und individuellen Stages
 weil genau das eine
 [Dual-Phase-Sperre](/wiki/start-here/global-vs-individual#dual-phase-when-both-lists-target-the-same-content)
 einschaltet, manchmal mit Absicht, manchmal nicht. Einträge, die eine auslösen, tragen ein Abzeichen
-`[Dual]`.
+**Dual**, dessen Tooltip die beteiligten Stages nennt.
+
+Drei weitere Hinweise, alle aus den gespeicherten Stages gelesen:<Since v="6.3.0" />
+
+- **⚠ Sackgasse** an einer Item- oder Tag-Abhängigkeit: Spieler können das Item nie aufheben, weil
+  diese Stage es sperrt oder eine Stage, die erst nach ihr kommt. Die Stage würde nie freigeschaltet.
+  Ein Tag bekommt das Abzeichen nur, wenn jedes Item darin gesperrt ist.
+- **2×**, **3×** und so weiter, in Orange, an einem Item, Tag oder einer Mod: Derselbe Eintrag ist
+  auch in anderen Stages derselben Art gesperrt und wird erst frei, wenn alle freigeschaltet sind. Der
+  Tooltip nennt sie. [Austauschbare Stages](/wiki/stage-file/interchangeable-stages) bleiben außen
+  vor, weil genau das dort der Sinn ist.
+- Ein graues **∅** an einer Stage im [Graph](/wiki/in-game-tools/stage-graph#editing-the-layout): Die
+  Stage sperrt nichts.
 
 Rezept-Einträge, deren ID es im Spiel nicht mehr gibt, werden im Reiter Rezepte rot angezeigt. →
 [Rezepte](/wiki/locking/items-and-recipes/recipes#script-generated-recipes-move)

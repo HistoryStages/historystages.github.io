@@ -163,3 +163,11 @@ calls has changed.
   without jumping back to the top.
 - **`AbstractCategoryTab.addIfAbsent(String id)`** adds an entry unless it is already there, and
   marks the stage changed.
+
+## Added in 6.3
+
+**6.3.** Additive; nothing an addon built against 6.2 calls has changed.
+
+- **`EditorRowList.Row.selected(boolean)`** marks a row as part of a multi-selection: a gold wash
+  and a solid gold edge, the same way the built-in tabs draw it. The list does not track the
+  selection itself; the tab decides which rows are selected and says so on every frame.

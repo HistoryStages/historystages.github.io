@@ -44,15 +44,71 @@ Two related toggles: `respectHiddenDisplay` (default `true`) applies each stage'
 
 ## Layout and Appearance
 
-`[canvas]` controls the graph surface itself: background style (`GRID`, `SOLID`, or `TEXTURE` with a configurable texture), the base colour under it (`backgroundColor`, default `#17171A` — it shows through the grid, stands alone for `SOLID`, and takes over wherever a texture cannot be loaded), grid size, initial/min/max zoom, whether the view auto-fits on open, and whether node/edge animations are enabled.
+`[canvas]` controls the graph surface itself: background style (`GRID`, `SOLID`, or `TEXTURE` with a configurable texture), the base colour under it (`backgroundColor`, default `#17171A` — it shows through the grid, stands alone for `SOLID`, and takes over wherever a texture cannot be loaded), grid size, initial/min/max zoom, whether the view auto-fits on open, whether node/edge animations are enabled, and whether reachable stages slowly brighten and fade (`pulseReachable`, default `true`, off while animations are off).<Since v="6.3.0" />
 
 `[edges]` controls how dependency lines are drawn: separate colors and line styles (`SOLID`/`DASHED`) for met vs. open dependencies, line width, routing (`STRAIGHT`, `ORTHOGONAL`, or `CURVED`), arrowheads, and the style used for "OR" dependency groups (dashed by default — this is the sole visual signal that a group is an OR rather than an AND).
 
 `[panel]` controls which sections appear in a stage's detail window: stage dependencies, items, XP, advancements, kills, stats, scoreboard, triggers, unlocks, and description — each independently toggleable. `showBlockedReason` (default `true`) adds why a [blocked](/wiki/stage-file/logic-blocks#blocked-while) stage is blocked. Sections without a switch of their own — item tags, and anything an addon contributes — are always shown; the seven requirement switches map onto config values that only exist for those seven.
 
+Clicking a stage opens its window as a card:<Since v="6.3.0" /> the stage's icon and state at the
+top, then the stages it needs as chips and the items it needs as slots, each in the colour of its
+state. How the card looks is set in the [stage window look editor](#the-look-editors). Which
+sections it shows is still `[panel]`.
+
+## The look editors
+
+Node styles decide what the stages themselves look like. Everything around them is set in three
+look editors, under **Look** in the **Graph** tab of the
+[Config Editor](/wiki/in-game-tools/in-game-editor#the-config-editor).<Since v="6.3.0" /> Each one
+shows a live preview next to its settings.
+
+| Editor | What it covers |
+| :--- | :--- |
+| **Base style** | Accent, box, border, text and dim colours, how boxes are framed, corners, shadow, and how buttons are drawn. The other two editors use these unless they set their own value. |
+| **Graph view** | The canvas (grid colour, darkening, vignette), lines (highlight on hover, shadow), stage names (colour, size, shadow, background, a tooltip on stages), the title bar (colour, size, position, band, divider, progress), buttons (in the title bar or at the bottom, zoom buttons for players without a mouse wheel), the sidebar (side, width, opacity, rows, selection, symbol, sort order, grouping by state, search field) and the legend (corner, size, box). **Node styles** at the top opens the [node style](#node-styling) screen. |
+| **Stage window** | The card's frame (a colour or a tiled texture, opacity, border, corners, accent edge, shadow), its header (layout, icon tile, how the state is shown, the stage ID, title), text and headings, how stages and items are listed, the state colours, and the close button. |
+
+A row tagged **Base style** follows the base style. Changing it gives it a value of its own, and the
+× next to it goes back to following. Rows that have no effect with the current settings are dimmed,
+so a texture setting on a frame that uses a plain colour does not look broken. **Reset all** puts
+every value on that screen back to its default.
+
+Side and width of the sidebar apply to the player view. The editor view keeps its sidebar on the
+left.
+
+The values are stored in `graph.toml`, one table per editor:
+
+```toml
+[look.base]
+accentColor = "#FFCC00"
+corners = "SQUARE"
+
+[look.view]
+hoverLines = "HIGHLIGHT"
+progress = "BAR"
+sidebarSide = "RIGHT"
+boxColor = ""            # empty: take it from [look.base]
+
+[look.window]
+headerLayout = "COMPACT"
+stageEntries = "CHIPS"
+borderKind = "INHERIT"   # INHERIT: take it from [look.base]
+```
+
+In `[look.view]` and `[look.window]`, an empty colour or `INHERIT` means the value comes from
+`[look.base]`.
+
+:::note[Coming from 6.2]
+A pack that never sets these keeps the look it had, with four things that are on by default: the
+lines of the stage under the mouse are highlighted and the others fade (`hoverLines`, `NOTHING`
+turns it off), the title bar shows how many stages are unlocked (`progress`, `OFF`), every sidebar
+entry gets a small state diamond (`sidebarSymbol`, `NONE`), and reachable stages pulse
+(`pulseReachable` in `[canvas]`). The stage window is the new card.
+:::
+
 ## Node Styling
 
-`[style.global.<state>]` and `[style.individual.<state>]` (eight blocks total, one per stage type × state — `unlocked`, `reachable`, `locked`, `blocked`) control the default look of every node: shape (`RECT`, `ROUNDED`, `CIRCLE`, `DIAMOND`, `HEXAGON`), size, border color/width, fill color/opacity, label mode (`NONE`, `ID`, `DISPLAY_NAME`), label color, and whether the status badge is shown. The status badge is the `checkmark` switch: a tick on unlocked nodes, a red no-entry sign on [blocked](/wiki/stage-file/logic-blocks#blocked-while) ones. `blocked` defaults to a red look with the badge on. Global stages default to rounded rectangles, individual stages to diamonds, so the two are visually distinct at a glance.
+`[style.global.<state>]` and `[style.individual.<state>]` (eight blocks total, one per stage type × state — `unlocked`, `reachable`, `locked`, `blocked`) control the default look of every node: shape (`RECT`, `ROUNDED`, `CIRCLE`, `DIAMOND`, `HEXAGON`, and since 6.3.0 `OCTAGON`, `PENTAGON`, `SHIELD`, `STAR` and `NONE`, which draws only the icon), size, border color/width, fill color/opacity, label mode (`NONE`, `ID`, `DISPLAY_NAME`), label color, and whether the status badge is shown. The status badge is the `checkmark` switch: a tick on unlocked nodes, a red no-entry sign on [blocked](/wiki/stage-file/logic-blocks#blocked-while) ones. `blocked` defaults to a red look with the badge on. Global stages default to rounded rectangles, individual stages to diamonds, so the two are visually distinct at a glance.
 
 ### Per-Stage Overrides
 
@@ -185,6 +241,15 @@ closes the graph on the second press.
 **Re-arrange** lays a tree out automatically. It leaves an empty column between layers so captions
 do not run into each other, and moves a stage that needs nothing up to the column before its first
 dependent.
+
+**Hiding a line.** **Lines** in a stage's right-click menu lists every line into and out of it, each
+with a tick.<Since v="6.3.0" /> Untick one and it is no longer drawn, in the player view either. The
+stage still needs its prerequisites; only the drawing changes. It helps when a stage that everything
+needs would otherwise draw a line across half the map. A hidden line is stored on the stage it points
+to, as `hiddenFrom` in `graph_stages.json`.
+
+**Stages that lock nothing** carry a grey ∅ in the editor view. That is fine for a step in between,
+and a hint when it was not meant that way.
 
 **Undo and redo** cover every layout change: moving, placing, taking stages off and re-arranging.
 The history survives a detour into the stage editor and ends when you disconnect. If someone else

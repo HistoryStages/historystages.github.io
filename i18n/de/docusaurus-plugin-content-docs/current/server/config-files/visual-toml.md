@@ -123,7 +123,7 @@ Abschnitt und Schlüssel sind nach JEI benannt, steuern aber auch EMI.
 | Einstellung | Standard | Beschreibung |
 | :--- | :--- | :--- |
 | `hideLockedItemsInJei` | `false` | Gesperrte Items ganz aus den Zutatenlisten von JEI und EMI entfernen, statt sie mit einem Schloss-Overlay zu markieren. |
-| `hideLockedRecipesInJei` | `false` | Gesperrte Rezepte verstecken. JEI erfasst nur Vanilla-Rezeptarten über ihr Ergebnis; EMI versteckt jedes Rezept, das das Schloss-Overlay markieren würde. |
+| `hideLockedRecipesInJei` | `false` | Gesperrte Rezepte verstecken. JEI erfasst nur Vanilla-Rezeptarten über ihr Ergebnis, seit 6.3.0 auch Brau-Rezepte; EMI versteckt jedes Rezept, das das Schloss-Overlay markieren würde. |
 | `lockedItemMultiStagePolicy` | `STRICT` | Wie sich Items verhalten, die mehreren Stages zugewiesen sind. `STRICT` = gesperrt, solange irgendeine zugewiesene Stage gesperrt ist. `LENIENT` = frei, sobald irgendeine zugewiesene Stage frei ist. |
 | `showLockOverlay` | `true` | Gesperrte Rezepte in JEI und EMI abdunkeln und Hovern über ihre Slots blockieren. Aus sieht ein gesperrtes Rezept aus wie jedes andere; verstecken bleibt `hideLockedRecipesInJei`. <Since v="6.2.0" /> |
 | `lockOverlayExemptions` | keine | JEI- und EMI-Kategorien, die die Rezept-Sperre ganz in Ruhe lässt: kein Overlay, Hovern geht, nichts versteckt. `create:mixing` nennt eine Kategorie, `create` jede Kategorie dieser Mod. Für Seiten, die nur zeigen, wo Dinge herkommen. Just Enough Resources bleibt immer unberührt. <Since v="6.2.0" /> |
@@ -184,6 +184,7 @@ Dieselben fünf Einstellungen noch einmal, für Stages pro Spieler. Sie stehen u
 | `fluidLocked` | `message.historystages.fluid_locked` | Eine gesperrte Flüssigkeit aus der Welt genommen wird. Nimmt `{fluid}`, `{stage}`. |
 | `tradeLocked` | `message.historystages.trade_locked` | Ein Händler nach Anwendung der Handels-Sperren nichts mehr hat. |
 | `blockLocked` | `message.historystages.block_locked` | Mit einem gesperrten Block interagiert wird. Nimmt `{block}`, `{stage}`. |
+| `cropLocked` | `message.historystages.crop_locked` | Knochenmehl an einer [gesperrten Pflanze](/wiki/locking/world/plants) abgelehnt wird. Nimmt `{block}` (die Pflanze), `{stage}`. <Since v="6.3.0" /> |
 | `entityItemLocked` | `message.historystages.entity_item_locked` | Mit Rüstungsständern oder Rahmen mit gesperrten Items interagiert wird. Nimmt `{item}` (das angezeigte Item), `{stage}`. |
 | `enchantmentLocked` | `message.historystages.enchantment_locked` | Eine gesperrte Verzauberung über Amboss oder Zaubertisch aufgetragen wird. Nimmt `{enchantment}`, `{item}`, `{stage}`. |
 | `recipeLocked` | `message.historystages.recipe_locked` | Im Rezeptbuch auf ein gesperrtes Rezept geklickt wird. Nimmt `{item}` (was das Rezept herstellt), `{stage}`. |

@@ -11,7 +11,7 @@ anderen folgen, wenn sie folgen.
 
 | Loader | Minecraft | Version |
 | :--- | :--- | :--- |
-| **NeoForge** | 1.21.1 | 6.2.x |
+| **NeoForge** | 1.21.1 | 6.3.x |
 | **Forge** | 1.20.1 | 6.2.x, mit den Unterschieden unten |
 | **Fabric** | 1.21.1 | 6.2.x, mit den Unterschieden unten |
 | **NeoForge** und **Fabric** | 26.2 | 6.2.x, Beta, mit den Unterschieden unten |
@@ -25,8 +25,26 @@ nicht hier, wo sie still veralten würde; die Download-Seiten haben sie:
 [Modrinth](https://modrinth.com/mod/history-stages) ·
 [GitHub-Releases](https://github.com/Flix100000/History-Stages/releases).
 
-Diese Seiten beschreiben 6.2.x, die Linie aller Loader, die 26.2-Beta eingeschlossen. Du bist auf einem
-älteren Build? Wähl deine Linie im Versionsmenü oben in der Leiste.
+Diese Seiten beschreiben 6.3.x, die Linie von NeoForge 1.21.1. Du bist auf Forge, Fabric, der 26.2-Beta
+oder einem älteren Build? Wähl deine Linie im Versionsmenü oben in der Leiste.
+
+## Was 6.3 hinzugefügt hat {/* #what-63-added */}
+
+6.3 gibt es bisher nur für NeoForge 1.21.1. Forge, Fabric und die 26.2-Beta sind auf 6.2.x, bis ihre
+Ports erscheinen, und die 6.2.x-Seiten im Versionsmenü sind ihre.
+
+- [Look-Editoren](/wiki/in-game-tools/stage-graph#the-look-editors) für den Stage-Graph: ein
+  Grundstil, die Graph-Ansicht und das Stage-Fenster, das sich jetzt als Karte öffnet. Fünf neue
+  Knotenformen, ein Pulsieren an erreichbaren Stages und [Linien, die sich ausblenden lassen](/wiki/in-game-tools/stage-graph#editing-the-layout).
+- [Liste einfügen und Mehrfachauswahl](/wiki/in-game-tools/in-game-editor#picking-what-to-lock) im
+  Stage-Editor, und [Warnungen](/wiki/in-game-tools/in-game-editor#warnings-while-you-build) für
+  Sackgassen, Einträge, die in mehreren Stages gesperrt sind, und Stages, die nichts sperren.
+- [Zonen](/wiki/locking/world/zones#rules), die das Platzieren verbieten, ohne Truhen zu schließen,
+  oder umgekehrt.
+- Individuelle Stages, die eine andere individuelle Stage verlangen,
+  [stehen standardmäßig auf `player`](/wiki/stage-file/dependencies#the-individual_stages-condition-is-collective).
+- Die Nachricht der Pflanzen-Sperre ist eine [Config-Überschreibung](/wiki/server/config-files/visual-toml#lock_messages)
+  wie die anderen, und JEI versteckt auch Brau-Rezepte eines gesperrten Trankeffekts.
 
 ## Was 6.2 hinzugefügt hat {/* #what-62-added */}
 
@@ -144,9 +162,10 @@ Anbindungen, deren Mods es noch nicht für 26.2 gibt:
 
 ## Wie dieses Wiki versioniert ist {/* #how-this-wiki-is-versioned */}
 
-Das Versionsmenü schneidet nach **Mod-Version, nicht nach Minecraft-Version**. Es gibt neun Stände: den
-lebenden Baum 6.2.x und acht Archive, 6.1.x bis 5.0.x. Die Archive werden von Suchmaschinen
-ferngehalten, sind aber im Versionsmenü und im Suchfeld weiter da.
+Das Versionsmenü schneidet nach **Mod-Version, nicht nach Minecraft-Version**. Es gibt zehn Stände: den
+lebenden Baum 6.3.x und neun Archive, 6.2.x bis 5.0.x. 6.2.x ist noch die Linie von Forge, Fabric und
+der 26.2-Beta und bleibt in Suchmaschinen; die älteren Archive werden von ihnen ferngehalten, sind aber
+im Versionsmenü und im Suchfeld weiter da.
 
 Weiter zurück als 5.0.x geht es nicht, weil das Wiki selbst erst im April 2026 angefangen hat. 5.1 hat
 nie eine eigene Dokumentation bekommen und ist durch den Stand 5.0.x abgedeckt.
@@ -158,7 +177,7 @@ einem Archiv zur Lüge wird, und die Seiten zur Addon-API in 5.6.x, die eine Sch
 es in dieser Version noch nicht gab.
 
 Der Reiter **API** ist nicht versioniert. Er beschreibt die aktuelle Addon-Schnittstelle. Ihre Grundlage
-gibt es auf jedem Loader ab 6.0.0; die Teile, die in 6.1.0 oder 6.2.0 dazukamen, sagen das oben in ihrem
+gibt es auf jedem Loader ab 6.0.0; die Teile, die in 6.1.0, 6.2.0 oder 6.3.0 dazukamen, sagen das oben in ihrem
 Abschnitt.
 
 ## Auf einen Loader oder eine Version portieren, die nicht aufgeführt ist {/* #porting-to-a-loader-or-version-that-is-not-listed */}

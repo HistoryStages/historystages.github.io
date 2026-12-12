@@ -41,15 +41,73 @@ Zwei verwandte Schalter: `respectHiddenDisplay` (Standard `true`) wendet die Ein
 
 ## Layout und Aussehen {/* #layout-and-appearance */}
 
-`[canvas]` steuert die Fläche des Graphs selbst: Hintergrund-Stil (`GRID`, `SOLID` oder `TEXTURE` mit einstellbarer Textur), die Grundfarbe darunter (`backgroundColor`, Standard `#17171A`; sie scheint durch das Raster, steht bei `SOLID` allein und übernimmt überall, wo eine Textur nicht geladen werden kann), Rastergröße, Start-, Mindest- und Höchst-Zoom, ob sich die Ansicht beim Öffnen automatisch einpasst und ob Knoten- und Linien-Animationen an sind.
+`[canvas]` steuert die Fläche des Graphs selbst: Hintergrund-Stil (`GRID`, `SOLID` oder `TEXTURE` mit einstellbarer Textur), die Grundfarbe darunter (`backgroundColor`, Standard `#17171A`; sie scheint durch das Raster, steht bei `SOLID` allein und übernimmt überall, wo eine Textur nicht geladen werden kann), Rastergröße, Start-, Mindest- und Höchst-Zoom, ob sich die Ansicht beim Öffnen automatisch einpasst ob Knoten- und Linien-Animationen an sind und ob erreichbare Stages langsam auf- und abblenden (`pulseReachable`, Standard `true`, aus, solange Animationen aus sind).<Since v="6.3.0" />
 
 `[edges]` steuert, wie Abhängigkeits-Linien gezeichnet werden: eigene Farben und Linien-Stile (`SOLID`/`DASHED`) für erfüllte und offene Abhängigkeiten, Linienbreite, Führung (`STRAIGHT`, `ORTHOGONAL` oder `CURVED`), Pfeilspitzen und der Stil für „ODER“-Gruppen (standardmäßig gestrichelt; das ist das einzige sichtbare Zeichen, dass eine Gruppe ODER statt UND ist).
 
 `[panel]` steuert, welche Abschnitte im Detail-Fenster einer Stage erscheinen: Stage-Abhängigkeiten, Items, XP, Fortschritte, Kills, Statistiken, Scoreboard, Auslöser, Freischaltungen und Beschreibung, jeder einzeln schaltbar. `showBlockedReason` (Standard `true`) ergänzt, warum eine [blockierte](/wiki/stage-file/logic-blocks#blocked-while) Stage blockiert ist. Abschnitte ohne eigenen Schalter, also Item-Tags und alles, was ein Addon beisteuert, werden immer gezeigt; die sieben Anforderungs-Schalter gehören zu Config-Werten, die es nur für diese sieben gibt.
 
+Ein Klick auf eine Stage öffnet ihr Fenster als Karte:<Since v="6.3.0" /> oben Symbol und Zustand
+der Stage, darunter die Stages, die sie braucht, als Chips und die Items, die sie braucht, als Slots,
+jeweils in der Farbe ihres Zustands. Wie die Karte aussieht, stellt der
+[Look-Editor für das Stage-Fenster](#the-look-editors) ein. Welche Abschnitte sie zeigt, bleibt
+`[panel]`.
+
+## Die Look-Editoren {/* #the-look-editors */}
+
+Node-Stile bestimmen, wie die Stages selbst aussehen. Alles drumherum stellen drei Look-Editoren ein,
+unter **Aussehen** im Reiter **Graph** des
+[Config-Editors](/wiki/in-game-tools/in-game-editor#the-config-editor).<Since v="6.3.0" /> Jeder zeigt
+neben seinen Einstellungen eine Vorschau, die sofort mitgeht.
+
+| Editor | Was er abdeckt |
+| :--- | :--- |
+| **Grundstil** | Akzent-, Kasten-, Rahmen-, Text- und gedämpfte Textfarbe, wie Kästen umrandet werden, Ecken, Schatten und wie Knöpfe gezeichnet werden. Die beiden anderen Editoren nehmen diese Werte, solange sie keine eigenen setzen. |
+| **Graph-Ansicht** | Die Fläche (Rasterfarbe, Abdunkeln, Vignette), Linien (Hervorheben beim Darüberfahren, Schatten), Stage-Namen (Farbe, Größe, Schatten, Hintergrund, ein Tooltip an Stages), die Titelleiste (Farbe, Größe, Position, Band, Trennlinie, Fortschritt), Knöpfe (in der Titelleiste oder unten, Zoom-Knöpfe für Spieler ohne Mausrad), die Seitenleiste (Seite, Breite, Deckkraft, Zeilen, Auswahl, Symbol, Sortierung, Gruppieren nach Zustand, Suchfeld) und die Legende (Ecke, Größe, Kasten). **Node-Aussehen** oben öffnet den Bildschirm für die [Node-Stile](#node-styling). |
+| **Stage-Fenster** | Der Rahmen der Karte (eine Farbe oder eine gekachelte Textur, Deckkraft, Rahmen, Ecken, Akzentkante, Schatten), ihr Kopf (Aufbau, Symbol-Kachel, wie der Zustand gezeigt wird, die Stage-ID, Titel), Text und Überschriften, wie Stages und Items gelistet werden, die Zustandsfarben und der Schließen-Knopf. |
+
+Eine Zeile mit dem Etikett **Grundstil** folgt dem Grundstil. Wer sie ändert, gibt ihr einen eigenen
+Wert, und das × daneben lässt sie wieder folgen. Zeilen, die mit den aktuellen Einstellungen nichts
+bewirken, sind abgedunkelt, damit eine Textur-Einstellung an einem Rahmen mit einfarbigem Hintergrund
+nicht kaputt wirkt. **Alles zurücksetzen** stellt jeden Wert auf diesem Bildschirm auf den Standard.
+
+Seite und Breite der Seitenleiste gelten für die Spieler-Ansicht. Die Editor-Ansicht behält ihre
+Seitenleiste links.
+
+Gespeichert wird in `graph.toml`, eine Tabelle pro Editor:
+
+```toml
+[look.base]
+accentColor = "#FFCC00"
+corners = "SQUARE"
+
+[look.view]
+hoverLines = "HIGHLIGHT"
+progress = "BAR"
+sidebarSide = "RIGHT"
+boxColor = ""            # leer: aus [look.base]
+
+[look.window]
+headerLayout = "COMPACT"
+stageEntries = "CHIPS"
+borderKind = "INHERIT"   # INHERIT: aus [look.base]
+```
+
+In `[look.view]` und `[look.window]` heißt eine leere Farbe oder `INHERIT`, dass der Wert aus
+`[look.base]` kommt.
+
+:::note[Von 6.2 kommend]
+Ein Pack, das hier nichts setzt, behält sein Aussehen, mit vier Dingen, die standardmäßig an sind: Die
+Linien der Stage unter dem Mauszeiger werden hervorgehoben und die anderen verblassen (`hoverLines`,
+`NOTHING` schaltet es ab), die Titelleiste zeigt, wie viele Stages freigeschaltet sind (`progress`,
+`OFF`), jeder Eintrag der Seitenleiste bekommt eine kleine Zustands-Raute (`sidebarSymbol`, `NONE`),
+und erreichbare Stages pulsieren (`pulseReachable` in `[canvas]`). Das Stage-Fenster ist die neue
+Karte.
+:::
+
 ## Knoten gestalten {/* #node-styling */}
 
-`[style.global.<state>]` und `[style.individual.<state>]` (insgesamt acht Blöcke, einer pro Stage-Art × Zustand: `unlocked`, `reachable`, `locked`, `blocked`) steuern das Standard-Aussehen jedes Knotens: Form (`RECT`, `ROUNDED`, `CIRCLE`, `DIAMOND`, `HEXAGON`), Größe, Rahmenfarbe und -breite, Füllfarbe und -deckkraft, Beschriftung (`NONE`, `ID`, `DISPLAY_NAME`), Beschriftungsfarbe und ob das Status-Abzeichen gezeigt wird. Das Status-Abzeichen ist der Schalter `checkmark`: ein Haken an freigeschalteten Knoten, ein rotes Durchfahrt-verboten-Zeichen an [blockierten](/wiki/stage-file/logic-blocks#blocked-while). `blocked` ist standardmäßig rot mit Abzeichen. Globale Stages sind standardmäßig abgerundete Rechtecke, individuelle Rauten, damit man beide auf einen Blick unterscheiden kann.
+`[style.global.<state>]` und `[style.individual.<state>]` (insgesamt acht Blöcke, einer pro Stage-Art × Zustand: `unlocked`, `reachable`, `locked`, `blocked`) steuern das Standard-Aussehen jedes Knotens: Form (`RECT`, `ROUNDED`, `CIRCLE`, `DIAMOND`, `HEXAGON` und seit 6.3.0 `OCTAGON`, `PENTAGON`, `SHIELD`, `STAR` sowie `NONE`, das nur das Symbol zeichnet), Größe, Rahmenfarbe und -breite, Füllfarbe und -deckkraft, Beschriftung (`NONE`, `ID`, `DISPLAY_NAME`), Beschriftungsfarbe und ob das Status-Abzeichen gezeigt wird. Das Status-Abzeichen ist der Schalter `checkmark`: ein Haken an freigeschalteten Knoten, ein rotes Durchfahrt-verboten-Zeichen an [blockierten](/wiki/stage-file/logic-blocks#blocked-while). `blocked` ist standardmäßig rot mit Abzeichen. Globale Stages sind standardmäßig abgerundete Rechtecke, individuelle Rauten, damit man beide auf einen Blick unterscheiden kann.
 
 ### Gestaltung pro Stage {/* #per-stage-overrides */}
 
@@ -184,6 +242,16 @@ Auswahl und schließt den Graph beim zweiten Drücken.
 **Neu anordnen** legt einen Baum automatisch aus. Es lässt eine leere Spalte zwischen den Ebenen, damit
 Beschriftungen nicht ineinanderlaufen, und schiebt eine Stage, die nichts braucht, in die Spalte vor
 ihrer ersten abhängigen Stage.
+
+**Eine Linie ausblenden.** **Linien** im Rechtsklick-Menü einer Stage listet jede Linie, die zu ihr
+hin oder von ihr weg führt, jeweils mit einem Haken.<Since v="6.3.0" /> Ohne Haken wird die Linie
+nicht mehr gezeichnet, auch in der Spieler-Ansicht nicht. Die Stage braucht ihre Voraussetzungen
+trotzdem; es ändert sich nur die Zeichnung. Das hilft, wenn eine Stage, die alles braucht, sonst eine
+Linie quer über die halbe Karte zieht. Eine ausgeblendete Linie steht an der Stage, auf die sie zeigt,
+als `hiddenFrom` in `graph_stages.json`.
+
+**Stages, die nichts sperren,** tragen in der Editor-Ansicht ein graues ∅. Für einen Zwischenschritt
+passt das, sonst ist es ein Hinweis, dass etwas fehlt.
 
 **Rückgängig und Wiederholen** decken jede Layout-Änderung ab: Verschieben, Platzieren, Stages von der
 Karte nehmen und Neu anordnen. Der Verlauf übersteht einen Abstecher in den Stage-Editor und endet, wenn

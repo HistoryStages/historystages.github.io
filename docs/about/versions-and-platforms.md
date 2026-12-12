@@ -11,7 +11,7 @@ follow when they follow.
 
 | Loader | Minecraft | Line it is on |
 | :--- | :--- | :--- |
-| **NeoForge** | 1.21.1 | 6.2.x |
+| **NeoForge** | 1.21.1 | 6.3.x |
 | **Forge** | 1.20.1 | 6.2.x — with the differences below |
 | **Fabric** | 1.21.1 | 6.2.x — with the differences below |
 | **NeoForge** and **Fabric** | 26.2 | 6.2.x — beta, with the differences below |
@@ -25,8 +25,27 @@ where it would quietly go stale; the download pages have it:
 [Modrinth](https://modrinth.com/mod/history-stages) ·
 [GitHub Releases](https://github.com/Flix100000/History-Stages/releases).
 
-These pages describe 6.2.x, which every loader is on, the 26.2 beta included. On an older build?
-Pick its line in the version picker in the top bar.
+These pages describe 6.3.x, which NeoForge 1.21.1 is on. On Forge, Fabric, the 26.2 beta or an
+older build? Pick its line in the version picker in the top bar.
+
+## What 6.3 added
+
+6.3 is on NeoForge 1.21.1 only so far. Forge, Fabric and the 26.2 beta are on 6.2.x until their
+ports are out, and the 6.2.x pages in the version picker are theirs.
+
+- [Look editors](/wiki/in-game-tools/stage-graph#the-look-editors) for the stage graph: a base
+  style, the graph view and the stage window, which opens as a card now. Five new node shapes, a
+  pulse on reachable stages, and [lines that can be hidden](/wiki/in-game-tools/stage-graph#editing-the-layout)
+  from the drawing.
+- [Paste list and multi-select](/wiki/in-game-tools/in-game-editor#picking-what-to-lock) in the
+  stage editor, and [warnings](/wiki/in-game-tools/in-game-editor#warnings-while-you-build) for dead
+  ends, entries locked in several stages and stages that lock nothing.
+- [Zones](/wiki/locking/world/zones#rules) that refuse placing without shutting chests, or the
+  other way round.
+- Individual stages that require another individual stage
+  [default to `player`](/wiki/stage-file/dependencies#the-individual_stages-condition-is-collective).
+- The plant lock message is a [config override](/wiki/server/config-files/visual-toml#lock_messages)
+  like the others, and JEI hides brewing recipes of a locked potion effect too.
 
 ## What 6.2 added
 
@@ -139,9 +158,10 @@ the integrations whose mods have no 26.2 version yet:
 
 ## How this wiki is versioned
 
-The version picker cuts by **mod version, not by Minecraft version**. Nine stands exist: the living
-6.2.x tree and eight archives, 6.1.x down to 5.0.x. The archives are kept out of search engines,
-but are still in the version picker and in the search box.
+The version picker cuts by **mod version, not by Minecraft version**. Ten stands exist: the living
+6.3.x tree and nine archives, 6.2.x down to 5.0.x. 6.2.x is still the line of Forge, Fabric and
+the 26.2 beta and stays in search engines; the older archives are kept out of them, but are still
+in the version picker and in the search box.
 
 It does not go back further than 5.0.x because the wiki itself only started in April 2026. 5.1 never
 got a documentation pass of its own and is covered by the 5.0.x stand.
@@ -153,7 +173,7 @@ archive, and the addon API pages in 5.6.x, which described an interface that did
 that version.
 
 The **API** tab is not versioned. It describes the current addon interface. The base of it exists
-on every loader from 6.0.0 onwards; the parts added in 6.1.0 or 6.2.0 say so at the top of their
+on every loader from 6.0.0 onwards; the parts added in 6.1.0, 6.2.0 or 6.3.0 say so at the top of their
 section.
 
 ## Porting to a loader or version that is not listed

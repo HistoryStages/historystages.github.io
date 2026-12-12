@@ -32,7 +32,7 @@ Einträge sind Block-IDs oder Block-**Tags** mit `#` davor. Eine einfache Liste 
 - **Das Wachstum hört komplett auf.** Die Pflanze kommt nie über ihr aktuelles Alter hinaus. Ein
   „wächst bis zur Hälfte“ gibt es nicht: gesperrt oder nicht.
 - **Knochenmehl wird abgelehnt** und nicht verbraucht. Der Spieler bekommt eine Nachricht in der
-  Actionbar. Ein Spender, der Knochenmehl verschießt, wird genauso abgelehnt.
+  Actionbar, die [`cropLocked`](/wiki/server/config-files/visual-toml#lock_messages) ersetzen kann.<Since v="6.3.0" /> Ein Spender, der Knochenmehl verschießt, wird genauso abgelehnt.
 - **Setzlinge, Pilze und Wurzelpilze werden nicht zu ihrem Baum oder Gebilde**, weder von selbst noch
   mit Knochenmehl.
 

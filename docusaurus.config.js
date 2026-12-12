@@ -74,10 +74,13 @@ const config = {
           // to have been written on the day of the last deploy.
           showLastUpdateTime: true,
           // The live tree is the current release, not an unreleased "next" -- cutting it into a
-          // frozen folder once buried the whole site under /next/. It gets cut when 6.3 ships.
+          // frozen folder once buried the whole site under /next/. It gets cut when 6.4 ships.
           lastVersion: 'current',
           versions: {
-            current: {label: '6.2.x'},
+            current: {label: '6.3.x'},
+            // 6.2.x stays indexed: Forge, Fabric and the 26.2 beta still run it. It joins the others
+            // below once they are on 6.3.
+            '6.2.x': {},
             // Archives stay out of search engines so nobody lands on a two-year-old page from Google.
             // 6.0.x joined them once every loader was on 6.1, 6.1.x once 26.2 was on 6.2 as well.
             '6.1.x': {noIndex: true},

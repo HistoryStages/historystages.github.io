@@ -146,6 +146,11 @@ globale Stage wird einmal für alle freigeschaltet, also würde eine persönlich
 Spieler, der sie erfüllt, die Stage für den ganzen Server öffnen lassen, auch für alle ohne die
 Voraussetzung. Das liest sich wie „jeder braucht sie“ und bewirkt das Gegenteil.
 
+**Ohne `mode`** liest eine individuelle Stage, die eine andere individuelle Stage verlangt, sie als
+`player`, eine globale Stage als `all_online`.<Since v="6.3.0" /> Der Editor beginnt neue Zeilen genauso.
+Vor 6.3.0 begannen beide mit `all_online`, sodass ein persönlicher Technikbaum nur von dem erklommen
+werden konnte, der zuerst dort war. Ein `mode`, der in der Datei steht, wird nie geändert.
+
 ## Gruppen-IDs, und warum sie in einer laufenden Welt wichtig sind {/* #group-ids-and-why-they-matter-in-a-live-world */}
 
 Was ein Spieler schon abgegeben hat, wird unter der **`id` der Gruppe** abgelegt, nicht unter ihrer

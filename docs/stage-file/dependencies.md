@@ -143,6 +143,11 @@ for everybody, so a personal gate would let the first qualifying player open it 
 server, including everyone without the prerequisite. That reads as "everyone needs it" and does the
 opposite.
 
+**Without a `mode`,** an individual stage that requires another individual stage reads it as
+`player`, and a global stage as `all_online`.<Since v="6.3.0" /> The editor starts new rows the same
+way. Before 6.3.0 both started as `all_online`, so a personal tech tree could only be climbed by
+whoever got there first. A `mode` written in the file is never changed.
+
 ## Group ids, and why they matter in a live world
 
 What a player has already deposited is filed against the **group's `id`**, not against its position

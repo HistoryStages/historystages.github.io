@@ -83,6 +83,22 @@ bulk work.
 Because they read the live registry, a picker cannot produce an id that does not exist — which is
 the main reason to use the editor for anything larger than a handful of entries.
 
+**Paste list.** The **⋮** button next to **+ Add** holds **Paste list**.<Since v="6.3.0" /> Paste
+item IDs, tags (`#`), mods (`@`) or a whole script into it, and the dialog sorts what it finds into
+items, tags and mods. Entries the stage already has are skipped. IDs the game does not know are left
+out too, unless you tick them in on purpose for a mod that is not installed yet; they then lock
+nothing until it is. Nothing is saved until you save. **Stage from list**, behind the same kind of
+button next to **New stage** in the overview, creates a new stage and opens it with the paste
+dialog.
+
+**Several rows at once.** Ctrl-click or Shift-click rows to select them, Ctrl+A selects all, Delete
+removes them and Esc lets go. A bar at the bottom of the list, and the right-click menu on a selected
+row, offers **Move to**, **Copy to**, **Copy IDs** and **Remove**. Moved and copied rows keep their
+lock actions, NBT and texts. The target stage is saved right away, and when moving the current stage
+as well. Entries the target already has are skipped, and only stages of the same kind, global or
+individual, are offered as targets. **Copy IDs** writes tags with `#` and mods with `@`, so the list
+pastes straight back in through **Paste list**.
+
 **Right-click is how you edit an entry that is already in a list.** The picker only adds things;
 everything after that — NBT criteria, lock actions, a spawn rule, a generation cap, copying the id,
 removing it again — is in the context menu that opens on a right-click. Which items appear depends
@@ -155,7 +171,20 @@ the **Re-arrange** button live in the graph itself, not in a separate authoring 
 The editor flags overlaps between global and individual stages as you create them, since that is
 what turns on a
 [dual-phase lock](/wiki/start-here/global-vs-individual#dual-phase-when-both-lists-target-the-same-content)
-— sometimes on purpose, sometimes not. Entries that trigger one carry a `[Dual]` badge.
+— sometimes on purpose, sometimes not. Entries that trigger one carry a **Dual** badge, whose
+tooltip names the stages involved.
+
+Three more hints, all read from the saved stages:<Since v="6.3.0" />
+
+- **⚠ Dead end** on an item or tag dependency: players can never pick that item up, because this
+  stage locks it, or a stage that only comes after this one does. The stage would never unlock. A
+  tag gets the badge only when every item in it is blocked.
+- **2×**, **3×** and so on, in orange, on an item, tag or mod: the same entry is locked in other
+  stages of the same kind as well, and it is free only once all of them are unlocked. The tooltip
+  names them. [Interchangeable stages](/wiki/stage-file/interchangeable-stages) are left out, since
+  there that is the point.
+- A grey **∅** on a stage in the [graph](/wiki/in-game-tools/stage-graph#editing-the-layout): the
+  stage locks nothing.
 
 Recipe entries whose id is no longer in the game are shown in red on the Recipes tab. →
 [Recipes](/wiki/locking/items-and-recipes/recipes#script-generated-recipes-move)

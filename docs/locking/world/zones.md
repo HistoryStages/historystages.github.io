@@ -29,6 +29,8 @@ A zone is an area the pack author draws themselves — a crater, a walled-off ci
         },
         "block_right_click": true,
         "block_left_click": true,
+        "block_place": false,
+        "block_interact": false,
         "block_projectiles": true,
         "block_explosions": true,
         "barrier": false,
@@ -74,6 +76,8 @@ A zone with no shapes at all is legal. It is shown as incomplete and applies to 
 | `effects.enabled` / `.clear_on_leave` / `.list` | off / off / empty | Potion effects, as `{ "id", "seconds", "amplifier" }`. `clear_on_leave` removes them at once instead of letting them run out. |
 | `block_right_click` | `true` | Blocks, items and creatures — including placing against the border from outside. |
 | `block_left_click` | `true` | Attacking and breaking, including reaching through the wall from outside. |
+| `block_place` | `false` | Placing only: blocks, buckets, boats, armor stands and anything else an item puts into the world. Chests, doors and levers stay usable. Adds nothing while `block_right_click` is on. <Since v="6.3.0" /> |
+| `block_interact` | `false` | Using blocks only: chests, doors, levers and the like stop responding. Using items and placing stay allowed. Adds nothing while `block_right_click` is on. <Since v="6.3.0" /> |
 | `block_projectiles` | `true` | Arrows, snowballs and the like vanish when they would land inside. |
 | `block_explosions` | `true` | Blocks inside the zone are not destroyed by explosions. |
 | `barrier` | `false` | The player physically cannot get in — not with an elytra, an ender pearl or a horse. Creative mode is exempt. |

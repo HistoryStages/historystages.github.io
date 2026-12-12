@@ -30,7 +30,8 @@ Entries are block ids, or block **tags** with a `#` prefix. A plain list works a
 
 - **Growth stops completely.** The plant never gets past the age it has. There is no "grows up to
   half" — it is locked or it is not.
-- **Bonemeal is refused** and not used up. The player gets a message in the actionbar. A dispenser
+- **Bonemeal is refused** and not used up. The player gets a message in the actionbar, which
+  [`cropLocked`](/wiki/server/config-files/visual-toml#lock_messages) can replace.<Since v="6.3.0" /> A dispenser
   firing bonemeal is refused the same way.
 - **Saplings, fungi and mushrooms do not turn into their tree or feature**, neither on their own nor
   with bonemeal.
