@@ -78,7 +78,7 @@ const config = {
           lastVersion: 'current',
           versions: {
             current: {label: '6.3.x'},
-            // 6.2.x stays indexed: Forge, Fabric and the 26.2 beta still run it. It joins the others
+            // 6.2.x stays indexed: Fabric and the 26.2 beta still run it. It joins the others
             // below once they are on 6.3.
             '6.2.x': {},
             // Archives stay out of search engines so nobody lands on a two-year-old page from Google.

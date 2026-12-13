@@ -12,7 +12,7 @@ anderen folgen, wenn sie folgen.
 | Loader | Minecraft | Version |
 | :--- | :--- | :--- |
 | **NeoForge** | 1.21.1 | 6.3.x |
-| **Forge** | 1.20.1 | 6.2.x, mit den Unterschieden unten |
+| **Forge** | 1.20.1 | 6.3.x, mit den Unterschieden unten |
 | **Fabric** | 1.21.1 | 6.2.x, mit den Unterschieden unten |
 | **NeoForge** und **Fabric** | 26.2 | 6.2.x, Beta, mit den Unterschieden unten |
 
@@ -25,13 +25,13 @@ nicht hier, wo sie still veralten würde; die Download-Seiten haben sie:
 [Modrinth](https://modrinth.com/mod/history-stages) ·
 [GitHub-Releases](https://github.com/Flix100000/History-Stages/releases).
 
-Diese Seiten beschreiben 6.3.x, die Linie von NeoForge 1.21.1. Du bist auf Forge, Fabric, der 26.2-Beta
-oder einem älteren Build? Wähl deine Linie im Versionsmenü oben in der Leiste.
+Diese Seiten beschreiben 6.3.x, die Linie von NeoForge 1.21.1 und Forge 1.20.1. Du bist auf Fabric,
+der 26.2-Beta oder einem älteren Build? Wähl deine Linie im Versionsmenü oben in der Leiste.
 
 ## Was 6.3 hinzugefügt hat {/* #what-63-added */}
 
-6.3 gibt es bisher nur für NeoForge 1.21.1. Forge, Fabric und die 26.2-Beta sind auf 6.2.x, bis ihre
-Ports erscheinen, und die 6.2.x-Seiten im Versionsmenü sind ihre.
+6.3 gibt es bisher für NeoForge 1.21.1 und Forge 1.20.1. Fabric und die 26.2-Beta sind auf 6.2.x, bis
+ihre Ports erscheinen, und die 6.2.x-Seiten im Versionsmenü sind ihre.
 
 - [Look-Editoren](/wiki/in-game-tools/stage-graph#the-look-editors) für den Stage-Graph: ein
   Grundstil, die Graph-Ansicht und das Stage-Fenster, das sich jetzt als Karte öffnet. Fünf neue
@@ -90,7 +90,7 @@ Die Zonen-Karte hat in 6.1 ihre 3D-Ansicht verloren. Auf jedem Loader ist sie je
 
 ## Was Forge 1.20.1 anders macht {/* #what-forge-1201-does-differently */}
 
-Die 1.20.1-Version ist auf 6.2.x und hat alle Funktionen von 6.2. Vier Dinge verhalten sich anders,
+Die 1.20.1-Version ist auf 6.3.x und hat alle Funktionen von 6.3. Vier Dinge verhalten sich anders,
 weil 1.20.1 selbst es tut:
 
 - **Eine gesperrte Flüssigkeit wird an den Vanilla-Kesseln für Wasser und Lava abgelehnt.** Ein Kessel
@@ -105,7 +105,7 @@ weil 1.20.1 selbst es tut:
 
 ## Was Fabric 1.21.1 anders macht {/* #what-fabric-1211-does-differently */}
 
-Die Fabric-Version ist ebenfalls auf 6.2.x und hat alle Funktionen von 6.2. Gleiche Minecraft-Version wie NeoForge, also kommen die
+Die Fabric-Version ist auf 6.2.x und hat alle Funktionen von 6.2. Gleiche Minecraft-Version wie NeoForge, also kommen die
 Unterschiede vom Loader und davon, welche Mods es dafür gibt:
 
 - **Es gibt keine Skripte.** KubeJS hat keine Fabric-Version für 1.21.1 und CraftTweaker überhaupt
@@ -163,8 +163,8 @@ Anbindungen, deren Mods es noch nicht für 26.2 gibt:
 ## Wie dieses Wiki versioniert ist {/* #how-this-wiki-is-versioned */}
 
 Das Versionsmenü schneidet nach **Mod-Version, nicht nach Minecraft-Version**. Es gibt zehn Stände: den
-lebenden Baum 6.3.x und neun Archive, 6.2.x bis 5.0.x. 6.2.x ist noch die Linie von Forge, Fabric und
-der 26.2-Beta und bleibt in Suchmaschinen; die älteren Archive werden von ihnen ferngehalten, sind aber
+lebenden Baum 6.3.x und neun Archive, 6.2.x bis 5.0.x. 6.2.x ist noch die Linie von Fabric und der
+26.2-Beta und bleibt in Suchmaschinen; die älteren Archive werden von ihnen ferngehalten, sind aber
 im Versionsmenü und im Suchfeld weiter da.
 
 Weiter zurück als 5.0.x geht es nicht, weil das Wiki selbst erst im April 2026 angefangen hat. 5.1 hat

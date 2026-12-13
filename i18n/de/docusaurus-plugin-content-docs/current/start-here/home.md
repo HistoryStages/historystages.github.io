@@ -19,8 +19,8 @@ am Spiel.
 <details>
 <summary>Welche Version ist das?</summary>
 
-Diese Seiten beschreiben **6.2.x**, die Version aller Loader, die 26.2-Beta eingeschlossen. Eine ältere
-Version wählst du oben in der Leiste im Versionsmenü aus. Details stehen unter [Versionen & Plattformen](/wiki/about/versions-and-platforms).
+Diese Seiten beschreiben **6.3.x**, die Linie von NeoForge 1.21.1 und Forge 1.20.1. Für Fabric, die
+26.2-Beta oder eine ältere Version wählst du deine Linie oben in der Leiste im Versionsmenü aus. Details stehen unter [Versionen & Plattformen](/wiki/about/versions-and-platforms).
 
 </details>
 

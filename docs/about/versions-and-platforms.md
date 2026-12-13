@@ -12,7 +12,7 @@ follow when they follow.
 | Loader | Minecraft | Line it is on |
 | :--- | :--- | :--- |
 | **NeoForge** | 1.21.1 | 6.3.x |
-| **Forge** | 1.20.1 | 6.2.x — with the differences below |
+| **Forge** | 1.20.1 | 6.3.x — with the differences below |
 | **Fabric** | 1.21.1 | 6.2.x — with the differences below |
 | **NeoForge** and **Fabric** | 26.2 | 6.2.x — beta, with the differences below |
 
@@ -25,13 +25,13 @@ where it would quietly go stale; the download pages have it:
 [Modrinth](https://modrinth.com/mod/history-stages) ·
 [GitHub Releases](https://github.com/Flix100000/History-Stages/releases).
 
-These pages describe 6.3.x, which NeoForge 1.21.1 is on. On Forge, Fabric, the 26.2 beta or an
-older build? Pick its line in the version picker in the top bar.
+These pages describe 6.3.x, which NeoForge 1.21.1 and Forge 1.20.1 are on. On Fabric, the 26.2
+beta or an older build? Pick its line in the version picker in the top bar.
 
 ## What 6.3 added
 
-6.3 is on NeoForge 1.21.1 only so far. Forge, Fabric and the 26.2 beta are on 6.2.x until their
-ports are out, and the 6.2.x pages in the version picker are theirs.
+6.3 is on NeoForge 1.21.1 and Forge 1.20.1 so far. Fabric and the 26.2 beta are on 6.2.x until
+their ports are out, and the 6.2.x pages in the version picker are theirs.
 
 - [Look editors](/wiki/in-game-tools/stage-graph#the-look-editors) for the stage graph: a base
   style, the graph view and the stage window, which opens as a card now. Five new node shapes, a
@@ -90,7 +90,7 @@ The zone map lost its 3D view in 6.1. It is the top-down view on every loader no
 
 ## What Forge 1.20.1 does differently
 
-The 1.20.1 build is on 6.2.x and carries the whole 6.2 feature set. Four things behave differently,
+The 1.20.1 build is on 6.3.x and carries the whole 6.3 feature set. Four things behave differently,
 because 1.20.1 itself does:
 
 - **A gated fluid is refused at the vanilla water and lava cauldrons.** A modded cauldron is not
@@ -105,7 +105,7 @@ because 1.20.1 itself does:
 
 ## What Fabric 1.21.1 does differently
 
-The Fabric build is on 6.2.x too and carries the whole 6.2 feature set. Same Minecraft version as NeoForge, so the
+The Fabric build is on 6.2.x and carries the whole 6.2 feature set. Same Minecraft version as NeoForge, so the
 differences come from the loader and from which mods exist for it:
 
 - **There is no scripting.** KubeJS has no Fabric build for 1.21.1 and CraftTweaker has none at
@@ -159,8 +159,8 @@ the integrations whose mods have no 26.2 version yet:
 ## How this wiki is versioned
 
 The version picker cuts by **mod version, not by Minecraft version**. Ten stands exist: the living
-6.3.x tree and nine archives, 6.2.x down to 5.0.x. 6.2.x is still the line of Forge, Fabric and
-the 26.2 beta and stays in search engines; the older archives are kept out of them, but are still
+6.3.x tree and nine archives, 6.2.x down to 5.0.x. 6.2.x is still the line of Fabric and the
+26.2 beta and stays in search engines; the older archives are kept out of them, but are still
 in the version picker and in the search box.
 
 It does not go back further than 5.0.x because the wiki itself only started in April 2026. 5.1 never
