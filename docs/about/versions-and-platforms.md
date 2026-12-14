@@ -14,7 +14,7 @@ follow when they follow.
 | **NeoForge** | 1.21.1 | 6.3.x |
 | **Forge** | 1.20.1 | 6.3.x — with the differences below |
 | **Fabric** | 1.21.1 | 6.2.x — with the differences below |
-| **NeoForge** and **Fabric** | 26.2 | 6.2.x — beta, with the differences below |
+| **NeoForge** and **Fabric** | 26.2 | 6.3.x — with the differences below |
 
 The 1.19.X builds are no longer updated.
 
@@ -25,13 +25,13 @@ where it would quietly go stale; the download pages have it:
 [Modrinth](https://modrinth.com/mod/history-stages) ·
 [GitHub Releases](https://github.com/Flix100000/History-Stages/releases).
 
-These pages describe 6.3.x, which NeoForge 1.21.1 and Forge 1.20.1 are on. On Fabric, the 26.2
-beta or an older build? Pick its line in the version picker in the top bar.
+These pages describe 6.3.x, which NeoForge 1.21.1, Forge 1.20.1 and 26.2 are on. On Fabric 1.21.1
+or an older build? Pick its line in the version picker in the top bar.
 
 ## What 6.3 added
 
-6.3 is on NeoForge 1.21.1 and Forge 1.20.1 so far. Fabric and the 26.2 beta are on 6.2.x until
-their ports are out, and the 6.2.x pages in the version picker are theirs.
+6.3 is on NeoForge 1.21.1, Forge 1.20.1 and 26.2 so far. Fabric 1.21.1 is on 6.2.x until its port
+is out, and the 6.2.x pages in the version picker are its.
 
 - [Look editors](/wiki/in-game-tools/stage-graph#the-look-editors) for the stage graph: a base
   style, the graph view and the stage window, which opens as a card now. Five new node shapes, a
@@ -128,8 +128,8 @@ well, not only at the vanilla water and lava ones.
 
 ## What 26.2 does differently
 
-26.2 is one build for NeoForge and Fabric. It is in beta and carries the 6.2 feature set, apart from
-the integrations whose mods have no 26.2 version yet:
+26.2 is one build for NeoForge and Fabric. It left beta with 6.3.0 and carries the 6.3 feature set,
+apart from the integrations whose mods have no 26.2 version yet:
 
 - **Architectury API is required** on both loaders, next to Lootr (and Fabric API on Fabric). →
   [Installation](/wiki/start-here/installation#what-you-need-alongside-it)
@@ -151,6 +151,9 @@ the integrations whose mods have no 26.2 version yet:
 - **The Ars Nouveau Drygmy fix is not here**, because Ars Nouveau has no 26.2 build.
 - **Equip locks in accessory slots** work through Curios on NeoForge. On Fabric there is no
   accessory mod to hook into yet. → [Mod Compatibility](/wiki/server/mod-compatibility#curios-and-accessories)
+- **A zone's [Block placing](/wiki/locking/world/zones) switch on Fabric** stops what a player puts
+  down with a right click. A block a mod sets down some other way, a machine for example, is not
+  caught there; on NeoForge it is.
 - **Trades are data-pack only in 26.2.** A merchant that uses its own screen instead of the normal
   trade window is not filtered.
 - **An addon registers through History Stages' own event bus** on both loaders, not through
@@ -159,8 +162,8 @@ the integrations whose mods have no 26.2 version yet:
 ## How this wiki is versioned
 
 The version picker cuts by **mod version, not by Minecraft version**. Ten stands exist: the living
-6.3.x tree and nine archives, 6.2.x down to 5.0.x. 6.2.x is still the line of Fabric and the
-26.2 beta and stays in search engines; the older archives are kept out of them, but are still
+6.3.x tree and nine archives, 6.2.x down to 5.0.x. 6.2.x is still the line of Fabric 1.21.1 and
+stays in search engines; the older archives are kept out of them, but are still
 in the version picker and in the search box.
 
 It does not go back further than 5.0.x because the wiki itself only started in April 2026. 5.1 never

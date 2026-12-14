@@ -14,7 +14,7 @@ Alles unter Skripte gilt nur für NeoForge 1.21.1 und Forge 1.20.1. KubeJS hat k
 Skript-Anbindung. Den Stage-Zustand aus Code lesen, ändern und darauf reagieren geht trotzdem aus einer
 Mod heraus, über die [API](/api/).
 
-Die 26.2-Beta hat auf keinem Loader eine Skript-Anbindung: Weder KubeJS noch CraftTweaker gibt es schon
+26.2 hat auf keinem Loader eine Skript-Anbindung: Weder KubeJS noch CraftTweaker gibt es schon
 für 26.2.
 :::
 

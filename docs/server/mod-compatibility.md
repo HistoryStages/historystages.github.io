@@ -11,7 +11,7 @@ present. **Nothing here needs configuring** — install the mod and the integrat
 
 :::info[On Minecraft 26.2]
 EMI, FTB Quests, FTB Teams, KubeJS, CraftTweaker and Accessories have no 26.2 version yet, so the
-26.2 beta has none of their integrations. They come back once those mods update. JEI, Jade, Lootr,
+26.2 build has none of their integrations. They come back once those mods update. JEI, Jade, Lootr,
 Spell Engine, Better Combat and Curios (NeoForge) work on 26.2.
 :::
 

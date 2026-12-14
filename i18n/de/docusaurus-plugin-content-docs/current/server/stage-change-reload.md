@@ -121,7 +121,7 @@ genannte Mod dort lädt. Maschinen-Definitionen, Spawn-Tabellen oder Quest-Daten
 
 ## Welche Versionen das haben {/* #which-versions-have-this */}
 
-6.2.0 auf allen Loadern: NeoForge 1.21.1, Forge 1.20.1, Fabric 1.21.1 und die 26.2-Beta. →
+6.2.0 auf allen Loadern: NeoForge 1.21.1, Forge 1.20.1, Fabric 1.21.1 und 26.2. →
 [Versionen & Plattformen](/wiki/about/versions-and-platforms)
 
 ## Siehe auch {/* #see-also */}

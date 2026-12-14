@@ -14,7 +14,7 @@ CraftTweaker has none at all, so the Fabric build of History Stages has no scrip
 changing and reacting to stage state from code is still possible from a mod, through the
 [API](/api/).
 
-The 26.2 beta has no script bridge on either loader yet: neither KubeJS nor CraftTweaker has a 26.2
+26.2 has no script bridge on either loader yet: neither KubeJS nor CraftTweaker has a 26.2
 version.
 :::
 

@@ -11,7 +11,7 @@ History Stages erkennt eine Reihe verbreiteter Mods und passt sein Verhalten an,
 
 :::info[Auf Minecraft 26.2]
 EMI, FTB Quests, FTB Teams, KubeJS, CraftTweaker und Accessories gibt es noch nicht für 26.2, also hat
-die 26.2-Beta keine ihrer Anbindungen. Sie kommen zurück, sobald diese Mods aktualisieren. JEI, Jade,
+die 26.2-Version keine ihrer Anbindungen. Sie kommen zurück, sobald diese Mods aktualisieren. JEI, Jade,
 Lootr, Spell Engine, Better Combat und Curios (NeoForge) funktionieren auf 26.2.
 :::
 

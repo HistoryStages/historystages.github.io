@@ -221,7 +221,7 @@ beendet der Tod diesen Timer vorzeitig und startet die Abklingzeit, als wäre er
 ## Mit einem Team teilen {/* #sharing-with-a-team */}
 
 :::info[Neu in 6.1.0]
-Noch nicht auf 26.2: FTB Teams gibt es nicht für 26.2, daher hat die 26.2-Beta kein Teilen im Team.
+Noch nicht auf 26.2: FTB Teams gibt es nicht für 26.2, daher hat 26.2 kein Teilen im Team.
 :::
 
 Eine individuelle Stage lässt sich innerhalb einer FTB-Teams-Party teilen:

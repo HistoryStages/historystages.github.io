@@ -18,8 +18,8 @@ about the game.
 <details>
 <summary>Which version is this?</summary>
 
-These pages describe **6.3.x**, the line of NeoForge 1.21.1 and Forge 1.20.1. On Fabric, the
-26.2 beta or an older build? Pick its line in the version picker in the top bar.
+These pages describe **6.3.x**, the line of NeoForge 1.21.1, Forge 1.20.1 and 26.2. On Fabric
+1.21.1 or an older build? Pick its line in the version picker in the top bar.
 [Versions & Platforms](/wiki/about/versions-and-platforms) has the details.
 
 </details>

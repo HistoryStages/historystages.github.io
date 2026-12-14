@@ -91,7 +91,7 @@
     "description": "The label used to tell the user that he's browsing an unreleased doc version"
   },
   "theme.docs.versions.unmaintainedVersionLabel": {
-    "message": "Diese Seiten beschreiben History Stages {versionLabel}. NeoForge 1.21.1 und Forge 1.20.1 laufen auf 6.3.x; Fabric 1.21.1 und die 26.2-Beta laufen auf 6.2.x, bis ihre 6.3-Ports erscheinen.",
+    "message": "Diese Seiten beschreiben History Stages {versionLabel}. NeoForge 1.21.1, Forge 1.20.1 und 26.2 laufen auf 6.3.x; Fabric 1.21.1 läuft auf 6.2.x, bis sein 6.3-Port erscheint.",
     "description": "The label used to tell the user that he's browsing an unmaintained doc version"
   },
   "theme.docs.versions.latestVersionSuggestionLabel": {

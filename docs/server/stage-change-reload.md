@@ -117,7 +117,7 @@ anything to do with recipes is not.
 
 ## Which versions have this
 
-6.2.0 on every loader: NeoForge 1.21.1, Forge 1.20.1, Fabric 1.21.1 and the 26.2 beta. →
+6.2.0 on every loader: NeoForge 1.21.1, Forge 1.20.1, Fabric 1.21.1 and 26.2. →
 [Versions & Platforms](/wiki/about/versions-and-platforms)
 
 ## See also

@@ -19,8 +19,8 @@ am Spiel.
 <details>
 <summary>Welche Version ist das?</summary>
 
-Diese Seiten beschreiben **6.3.x**, die Linie von NeoForge 1.21.1 und Forge 1.20.1. Für Fabric, die
-26.2-Beta oder eine ältere Version wählst du deine Linie oben in der Leiste im Versionsmenü aus. Details stehen unter [Versionen & Plattformen](/wiki/about/versions-and-platforms).
+Diese Seiten beschreiben **6.3.x**, die Linie von NeoForge 1.21.1, Forge 1.20.1 und 26.2. Für Fabric
+1.21.1 oder eine ältere Version wählst du deine Linie oben in der Leiste im Versionsmenü aus. Details stehen unter [Versionen & Plattformen](/wiki/about/versions-and-platforms).
 
 </details>
 

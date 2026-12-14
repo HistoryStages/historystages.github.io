@@ -43,14 +43,13 @@ const FABRIC_API = <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>;
 const ARCHITECTURY = <a href="https://modrinth.com/mod/architectury-api">Architectury API</a>;
 
 const LOADERS = [
-  {loader: 'NeoForge', mc: '1.21.1', line: '6.2.x', needs: [LOOTR]},
-  {loader: 'Forge', mc: '1.20.1', line: '6.2.x', needs: [LOOTR]},
+  {loader: 'NeoForge', mc: '1.21.1', line: '6.3.x', needs: [LOOTR]},
+  {loader: 'Forge', mc: '1.20.1', line: '6.3.x', needs: [LOOTR]},
   {loader: 'Fabric', mc: '1.21.1', line: '6.2.x', needs: [LOOTR, FABRIC_API]},
   {
     loader: 'NeoForge / Fabric',
     mc: '26.2',
-    line: '6.2.x',
-    beta: true,
+    line: '6.3.x',
     needs: [LOOTR, ARCHITECTURY, <>{FABRIC_API} (Fabric)</>],
   },
 ];
